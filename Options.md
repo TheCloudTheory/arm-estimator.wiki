@@ -1,11 +1,3 @@
-### Parameters
-When using ACE, you must use the following three required parameters:
-Name|Default value|Example|Description
----|---|---|---
-template-file|N/A|`some_path/some_file.json`|Path to the template file (must be in JSON format)
-subscription-id|N/A|`11c43ee8-b9d3-4e51-b73f-bd9dda66e29c`|Identifier (GUID) of your subscription
-resource-group|N/A|`mygroup-rg`|Name of the resource group
-
 ### Options
 Options are non-mandatory parameters, which provide extended functionality for the project. Detailed information how they work can be found below
 Name|Default value|Example|Description
