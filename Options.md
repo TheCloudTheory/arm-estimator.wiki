@@ -161,7 +161,10 @@ arm-estimator <template-path>.json <subscription-id> <resource-group> --generate
 As output redirected to stdout is always considered as non-silent, you can get e.g. estimation JSON without all the noise coming from the tool.
 
 ### Output redirection
-##### Available from: 1.0.0-beta2
+**Available from: 1.0.0-beta2**
+
+***
+
 If you don't want an output file to be generated, you can use `--stdout` option to redirect generated output to stdout:
 ```
 arm-estimator <template-path>.json <subscription-id> <resource-group> --generateJsonOutput --stdout 
@@ -218,7 +221,10 @@ arm-estimator <template-path>.json <subscription-id> <resource-group> --generate
 When `--jsonOutputFilename` is set, ACE will use provided custom name as the filename of JSON output file. Custom file is automatically saved as JSON, however timestamp is not automatically appended to its name.
 
 ### HTML output
-##### Available from: 1.0.0-beta4
+**Available from: 1.0.0-beta4**
+
+***
+
 While JSON output may be useful in scenarios when you want to process estimation result, sometimes you just need a prettier version of estimated result for attachment or report. To generate pretty HTML output with estimated cost, you may use `--generateHtmlOutput` option:
 ```
 arm-estimator <template-path>.json <subscription-id> <resource-group> --generateHtmlOutput
