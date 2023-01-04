@@ -60,4 +60,4 @@ Log Analytics|Microsoft_OperationalInsights_workspaces_Paug_Data_Ingestion|GB|> 
 
 Note, that usage patterns are applied for all resources of given type. For example, if you use `Microsoft_ContainerRegistry_registries_Task_vCPU_Duration` metric, its value will be applied to all Azure Container Registries defined within your template. This behavior will probably change in the future releases.
 
-If you search for additional details, check below sections for advanced use.
+If you search for additional details, check [this](https://github.com/TheCloudTheory/arm-estimator/wiki/Inferred-metrics) page for advanced use.
