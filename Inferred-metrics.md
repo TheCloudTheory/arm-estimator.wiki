@@ -22,3 +22,22 @@ If `dailyQuotaGb` is defined, it overrides any value defined by `Microsoft_Opera
 ### Azure Container Registry
 
 As `Microsoft_ContainerRegistry_registries_Task_vCPU_Duration` first 100 minutes are free, when usage pattern for this metric is used, it'll incorporate the free tier. Thus anytime you define custom value for `Microsoft_ContainerRegistry_registries_Task_vCPU_Duration`, ACE will report no cost for it until you define more than 100 minutes of its use.
+
+### Azure Kubernetes Service
+
+When AKS is defined in your template, ACE will calculate its cost based not only on the AKS SKU selected, but also infer cost based on the agent pools. For example - let's assume you're creating a small AKS cluster based on Standard_DS3_v2 VMs. The result calculation will include cost of such an agent pool:
+```
+[Create] aks-priv
+   \--- Type: Microsoft.ContainerService/managedClusters
+   \--- Location: EU West
+   \--- Total cost: 595.68 USD
+   \--- Delta: +595.68 USD
+
+Aggregated metrics:
+
+-> DS3 v2 [595.6800000000001 USD]
+
+Used metrics:
+
+-> DS3 v2 | Virtual Machines DSv2 Series | DS3 v2 | 0.272 for 1 Hour
+```
