@@ -1,8 +1,6 @@
 This wiki is intended to be as detailed source of information about Azure Cost Estimator project. Check individual pages for a specific manual related to the topic you're looking for.
 
 ## Table of contents
-* [Philosophy](#philosophy)
-* [Main features](#main-features)
 * [Installation](#installation)
   + [Docker](#docker)
 * [Usage](#usage)
