@@ -1,4 +1,3 @@
-### Options
 Options are non-mandatory parameters, which provide extended functionality for the project. Detailed information how they work can be found below
 Name|Default value|Example|Description
 ---|---|---|---
@@ -15,7 +14,10 @@ Name|Default value|Example|Description
 --inline|`null`|`--inline param1=value1 --inline param2=value2`|Passes parameters inline instead of relying on hardcoded values in parameters file
 
 ### Deployment mode
-##### Available from: 1.0.0-alpha2
+**Available from: 1.0.0-alpha2**
+
+***
+
 When performing resource group level deployment there's an option to select a deployment mode. ACE also supports that option by providing desired value as parameter:
 ```
 arm-estimator <template-path>.json <subscription-id> <resource-group> --mode Incremental|Complete
@@ -24,7 +26,10 @@ arm-estimator <template-path>.json <subscription-id> <resource-group> --mode Inc
 When parameter is not passed, `Incremental` mode is selected. Selecting `Complete` changes the way estimations work - if there're existing resources in a resource group, they will be considered as up for removal. It'll be noted by ARM Cost Estimator and deducted from the final estimation.
 
 ### Threshold
-##### Available from: 1.0.0-alpha3
+**Available from: 1.0.0-alpha3**
+
+***
+
 With ACE it's possible to stop your CICD process is projected estimation exceeds your assumptions:
 ```
 arm-estimator <template-path>.json <subscription-id> <resource-group> --threshold <int>
@@ -36,7 +41,10 @@ By using `--threshold` option, you can set an upper limit for infrastructure cos
 Configuring threshold is optional - if you omit it, your CICD process will continue ignoring estimation value.
 
 ### Parameters
-##### Available from: 1.0.0-alpha4
+**Available from: 1.0.0-alpha4**
+
+***
+
 Very often templates contain parameters, which have different values depending on the selected environment. Sometimes you just need to pass a value, which is generated outside your template. ARM Cost Estimator supports parameters in the same way as you'd normally develop them and pass for deployment:
 ```
 arm-estimator <template-path>.json <subscription-id> <resource-group> --parameters <path-to-your-parameters-file>.json
@@ -65,7 +73,10 @@ When using ACE, you parameters file should look like this:
 Do not transform it to the schema expected by What If API (which expects value of the `parameters` parameter only).
 
 ### Currency
-##### Available from: 1.0.0-beta1
+**Available from: 1.0.0-beta1**
+
+***
+
 It's possible to use one of the supported currencies to display estimation result in appropriate format:
 ```
 arm-estimator <template-path>.json <subscription-id> <resource-group> --currency EUR
@@ -94,7 +105,10 @@ TWD|Taiwan dollar
 Support for a given currency depends on capabilities of underlying Azure Retail API. 
 
 ### JSON output
-##### Available from: 1.0.0-beta1
+**Available from: 1.0.0-beta1**
+
+***
+
 If you want to use estimation for further automation, it's possible to generate a JSON file containing basic information about estimated resources using `--generateJsonOutput` option:
 ```
 arm-estimator <template-path>.json <subscription-id> <resource-group> --generateJsonOutput
@@ -130,7 +144,10 @@ If that option is set to `true`, once all data is obtained, a JSON file is creat
 Name of the file contains a UTC timestamp - `ace_estimation_yyyyMMddHHssmm.json` - but the file is overwritten if the same timestamp would be used twice.
 
 ### Silent mode
-##### Available from: 1.0.0-beta2
+**Available from: 1.0.0-beta2**
+
+***
+
 If you don't want any output to be visible in console, you can use `--silent` option for enabling silent mode:
 ```
 arm-estimator <template-path>.json <subscription-id> <resource-group> --silent
@@ -153,7 +170,10 @@ arm-estimator <template-path>.json <subscription-id> <resource-group> --generate
 This is especially useful when using estimation output as input for another command or process.
 
 ### Disabling detailed metrics
-##### Available from: 1.0.0-beta3
+**Available from: 1.0.0-beta3**
+
+***
+
 By default, ACE reports all aggregated metrics, so you can understand in details how cost was calculated. In scenarios, when you're interested in estimated price only, you can disable detailed metrics for smaller output using `--disableDetailedMetrics` option:
 ```
 arm-estimator <template-path>.json <subscription-id> <resource-group> --disableDetailedMetrics 
@@ -186,7 +206,10 @@ Will be replaced with:
 ```
 
 ### JSON output filename
-##### Available from: 1.0.0-beta4
+**Available from: 1.0.0-beta4**
+
+***
+
 If you want, you can change the default name of JSON output file created when `--generateJsonOutput` option is enabled:
 ```
 arm-estimator <template-path>.json <subscription-id> <resource-group> --generateJsonOutput --jsonOutputFilename my_estimation_file 
@@ -204,7 +227,10 @@ Once estimation is completed, ACE will generate an HTML file with result data av
 > ACE comes with HTML template available for further customization. If you don't like how the result file looks like, you can modify Html/GeneratorTemplate.html file in any way you want. Remember not to remove `### [] ###` placeholders!
 
 ### Inline parameters
-##### Available from: 1.0.0-beta5
+**Available from: 1.0.0-beta5**
+
+***
+
 In many scenarios, you want to pass parameters inline instead of providing them via parameters file. Main use case is use of `secureString` type as including secrets in your codebase is considered a bad practice. ACE supports inline parameters by passing them with `--inline` option:
 ```
 arm-estimator <template-path>.json <subscription-id> <resource-group> --inline param1=value1 --inline param2=value2 --inline param3=value3
@@ -253,7 +279,10 @@ arm-estimator <template-path>.bicep <subscription-id> <resource-group> \
 Avoid passing objects / array as strings as they need to be parsed correctly as JSON.
 
 ### Dry run
-##### Available from: 1.0
+**Available from: 1.0**
+
+***
+
 If you want to perform only template validation / check for changes, use `--dry-run` parameter, which skips estimation part:
 ```
 arm-estimator <template-path>.json <subscription-id> <resource-group> --dry-run
@@ -261,7 +290,10 @@ arm-estimator <template-path>.json <subscription-id> <resource-group> --dry-run
 When dry run is enabled, ACE performs only What If check and returns its result. No further actions are performed (including JSON / HTML output generation).
 
 ### Usage patterns
-##### Available from: 1.0
+**Available from: 1.0**
+
+***
+
 To achieve better accurracy with estimations, you can leverage usage patterns feature. If usage pattern is specified for a resource type, ACE will use provided value for calculating monthly cost. Usage patterns are defined as `metadata` object for both ARM Templates and Azure Bicep:
 ```
 {
