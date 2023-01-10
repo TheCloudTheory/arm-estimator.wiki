@@ -56,9 +56,10 @@ Service|Metric|Data type|Availability
 ACR|Microsoft_ContainerRegistry_registries_Registry_Unit|Days|1.0
 ACR|Microsoft_ContainerRegistry_registries_Data_Stored|GB|1.0
 ACR|Microsoft_ContainerRegistry_registries_Task_vCPU_Duration|Second|1.0
+Backup|Microsoft_RecoveryServices_vaults_Data_Stored|GB|> 1.1-beta1
 Log Analytics|Microsoft_OperationalInsights_workspaces_Paug_Data_Ingestion|GB|> 1.0
-Virtual Network|Microsoft_Network_virtualNetworks_Inbound_data_transfer|GB|> 1.0
-Virtual Network|Microsoft_Network_virtualNetworks_Outbound_data_transfer|GB|> 1.0
+Virtual Network|Microsoft_Network_virtualNetworks_Inbound_data_transfer|GB|> 1.1-beta1
+Virtual Network|Microsoft_Network_virtualNetworks_Outbound_data_transfer|GB|> 1.1-beta1
 
 Note, that usage patterns are applied for all resources of given type. For example, if you use `Microsoft_ContainerRegistry_registries_Task_vCPU_Duration` metric, its value will be applied to all Azure Container Registries defined within your template. This behavior will probably change in the future releases.
 
