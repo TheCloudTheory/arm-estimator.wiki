@@ -59,6 +59,7 @@ ACR|Microsoft_ContainerRegistry_registries_Task_vCPU_Duration|Second|1.0
 Backup|Microsoft_RecoveryServices_vaults_Data_Stored|GB|> 1.1-beta1
 Log Analytics|Microsoft_OperationalInsights_workspaces_Paug_Data_Ingestion|GB|> 1.0
 SQL Database|Microsoft_Sql_servers_Hybrid_Benefit_Enabled|any|> 1.1-beta1
+SQL Database|Microsoft_Sql_servers_databases_DTU_Storage|GB|> 1.1-beta1
 Virtual Network|Microsoft_Network_virtualNetworks_Inbound_data_transfer|GB|> 1.1-beta1
 Virtual Network|Microsoft_Network_virtualNetworks_Outbound_data_transfer|GB|> 1.1-beta1
 
