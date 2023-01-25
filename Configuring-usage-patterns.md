@@ -2,7 +2,9 @@
 
 ***
 
-To achieve better accurracy with estimations, you can leverage usage patterns feature. If usage pattern is specified for a resource type, ACE will use provided value for calculating monthly cost. Usage patterns are defined as `metadata` object for both ARM Templates and Azure Bicep:
+To achieve better accurracy with estimations, you can leverage usage patterns feature. If usage pattern is specified for a resource type, ACE will use provided value for calculating monthly cost. Usage patterns are defined as a block inside `metadata` object for both ARM Templates and Azure Bicep. You must name that block `aceUsagePatterns` so ACE can parse them correctly:
+
+## ARM Template
 ```
 {
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
@@ -32,6 +34,7 @@ To achieve better accurracy with estimations, you can leverage usage patterns fe
   ]
 }
 ```
+## Bicep
 ```
 metadata aceUsagePatterns = {
   Microsoft_ContainerRegistry_registries_Registry_Unit: '15'
@@ -49,6 +52,9 @@ resource acr 'Microsoft.ContainerRegistry/registries@2021-09-01' = {
 
 ```
 > `Metadata` object in Azure Bicep was introduced quite recently - make sure you've updated Bicep CLI / Azure CLI to get support for it.
+
+Note, that value of each usage pattern is passed as `string`. This is done to simplify logic behind parsing the parameters - finally, ACE takes care of proper casting.
+## Supported usage patterns
 
 Below table shows currently implemented support for usage patterns. Resources not listed are considered TBD:
 Service|Metric|Data type|Availability
