@@ -46,3 +46,17 @@ Used metrics:
 If you define `virtualNetworkPeerings` property when configuring Virtual Network, ACE will try to infer cost by checking how many peerings are actually defined. As peerings are charged based on a set of specific parameters (inbound / outbound transfer, inter / intra region, zone of a region), you may need to use `Microsoft_Network_virtualNetworks_Inbound_data_transfer` and `Microsoft_Network_virtualNetworks_Outbound_data_transfer` usage patterns to adjust estimation.
 
 Currently ACE supports intra-region peerings only.
+
+### Diagnostic Settings
+When you define `Microsoft.Insights/diagnosticSettings` resources in your template, ACE will try to infer cost based on one the following fields:
+* `workspaceId`
+* `storageAccountId`
+* `eventHubName`
+
+If those are defined, ACE will calculate basic cost with the following assumptions:
+* Storage Account used for Diagnostic Settings is created as `StorageV2` account with `Standard_LRS` tier and replication
+* Event Hub Namespace used for collecting logs is deployed with `Basic` tier
+
+As estimation is performed using artificial resource (i.e. ACE is not querying existing resources), inferring metrics for them is not supported. However, you can still use [usage patterns](https://github.com/TheCloudTheory/arm-estimator/wiki/Configuring-usage-patterns) for refining calculation.
+
+> Note that usage patterns defined in your template will be automatically applied for inferred Diagnostic Settings cost as artificial resources still generate correct metrics.
