@@ -64,8 +64,8 @@ ACR|Microsoft_ContainerRegistry_registries_Data_Stored|GB|1.0
 ACR|Microsoft_ContainerRegistry_registries_Task_vCPU_Duration|Second|1.0
 Backup|Microsoft_RecoveryServices_vaults_Data_Stored|GB|> 1.1-beta1
 Log Analytics|Microsoft_OperationalInsights_workspaces_Paug_Data_Ingestion|GB|> 1.0
-Maria DB|Microsoft_DBforMariaDB_servers_Backup_Storage|DB|> 1.1-beta2
-PostgreSQL|Microsoft_DBforPostgreSQL_servers_Backup_Storage|DB|> 1.1-beta2
+Maria DB|Microsoft_DBforMariaDB_servers_Backup_Storage|GB|> 1.1-beta2
+PostgreSQL|Microsoft_DBforPostgreSQL_servers_Backup_Storage|GB|> 1.1-beta2
 SQL Database|Microsoft_Sql_servers_Hybrid_Benefit_Enabled|any|> 1.1-beta1
 SQL Database|Microsoft_Sql_servers_databases_DTU_Storage|GB|> 1.1-beta1
 Virtual Network|Microsoft_Network_virtualNetworks_Inbound_data_transfer|GB|> 1.1-beta1
