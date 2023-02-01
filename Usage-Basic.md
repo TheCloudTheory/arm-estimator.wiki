@@ -42,6 +42,26 @@ There're three ways of configuring `EnvironmentCredentials` within a running con
 
 Which method is used, is transparent to the estimation process.
 
+### Deployment scopes
+By default, ACE uses a resource group as deployment target. However, there're additional commands, which can be used for switching target to a higher-level construct like subscription, management group or tenant. You can use any defined option with each command.
+
+Note, that deployment on higher scopes may require additional permissions, which needs to be granted to the principal running ACE.
+
+#### Subscription
+```
+./arm-estimator sub <template-path>.json|.bicep <subscription-id>
+```
+
+#### Management group
+```
+./arm-estimator mg <template-path>.json|.bicep <management-group-id>
+```
+
+#### Management group
+```
+./arm-estimator tenant <template-path>.json|.bicep
+```
+
 ### GitHub Action Workflows
 
 This repository contains a [Reusable Workflow](https://docs.github.com/en/actions/using-workflows/reusing-workflows#calling-a-reusable-workflow) that can easily be integrated into your existing GitHub Actions Workflow.
