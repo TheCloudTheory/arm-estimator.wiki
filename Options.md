@@ -32,7 +32,7 @@ When parameter is not passed, `Incremental` mode is selected. Selecting `Complet
 
 With ACE it's possible to stop your CICD process is projected estimation exceeds your assumptions:
 ```
-arm-estimator <template-path>.json <subscription-id> <resource-group> --threshold <int>
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --threshold <int>
 ```
 
 By using `--threshold` option, you can set an upper limit for infrastructure cost and make sure, that you can re-evaluate changes before they reach cloud environment and affect your billing.
@@ -47,7 +47,7 @@ Configuring threshold is optional - if you omit it, your CICD process will conti
 
 Very often templates contain parameters, which have different values depending on the selected environment. Sometimes you just need to pass a value, which is generated outside your template. ARM Cost Estimator supports parameters in the same way as you'd normally develop them and pass for deployment:
 ```
-arm-estimator <template-path>.json <subscription-id> <resource-group> --parameters <path-to-your-parameters-file>.json
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --parameters <path-to-your-parameters-file>.json
 ```
 Both ARM Templates and Bicep use parameters defined as JSON files. ACE expects parameters file to be passed without changes, even though Azure What If API expects sending parameters with slightly different schema than parameters file itself.
 
@@ -79,7 +79,7 @@ Do not transform it to the schema expected by What If API (which expects value o
 
 It's possible to use one of the supported currencies to display estimation result in appropriate format:
 ```
-arm-estimator <template-path>.json <subscription-id> <resource-group> --currency EUR
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --currency EUR
 ```
 For now, you can use one of the following currency codes:
 Code|Name
@@ -111,7 +111,7 @@ Support for a given currency depends on capabilities of underlying Azure Retail 
 
 If you want to use estimation for further automation, it's possible to generate a JSON file containing basic information about estimated resources using `--generateJsonOutput` option:
 ```
-arm-estimator <template-path>.json <subscription-id> <resource-group> --generateJsonOutput
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --generateJsonOutput
 ```
 
 If that option is set to `true`, once all data is obtained, a JSON file is created:
@@ -150,12 +150,12 @@ Name of the file contains a UTC timestamp - `ace_estimation_yyyyMMddHHssmm.json`
 
 If you don't want any output to be visible in console, you can use `--silent` option for enabling silent mode:
 ```
-arm-estimator <template-path>.json <subscription-id> <resource-group> --silent
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --silent
 ```
 
 Special use case of that option is using it with output redirection:
 ```
-arm-estimator <template-path>.json <subscription-id> <resource-group> --generateJsonOutput --stdout --silent
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --generateJsonOutput --stdout --silent
 ```
 
 As output redirected to stdout is always considered as non-silent, you can get e.g. estimation JSON without all the noise coming from the tool.
@@ -167,7 +167,7 @@ As output redirected to stdout is always considered as non-silent, you can get e
 
 If you don't want an output file to be generated, you can use `--stdout` option to redirect generated output to stdout:
 ```
-arm-estimator <template-path>.json <subscription-id> <resource-group> --generateJsonOutput --stdout 
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --generateJsonOutput --stdout 
 ```
 
 This is especially useful when using estimation output as input for another command or process.
@@ -179,7 +179,7 @@ This is especially useful when using estimation output as input for another comm
 
 By default, ACE reports all aggregated metrics, so you can understand in details how cost was calculated. In scenarios, when you're interested in estimated price only, you can disable detailed metrics for smaller output using `--disableDetailedMetrics` option:
 ```
-arm-estimator <template-path>.json <subscription-id> <resource-group> --disableDetailedMetrics 
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --disableDetailedMetrics 
 ```
 When this option is enabled, the following output:
 ```
@@ -215,7 +215,7 @@ Will be replaced with:
 
 If you want, you can change the default name of JSON output file created when `--generateJsonOutput` option is enabled:
 ```
-arm-estimator <template-path>.json <subscription-id> <resource-group> --generateJsonOutput --jsonOutputFilename my_estimation_file 
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --generateJsonOutput --jsonOutputFilename my_estimation_file 
 ```
 
 When `--jsonOutputFilename` is set, ACE will use provided custom name as the filename of JSON output file. Custom file is automatically saved as JSON, however timestamp is not automatically appended to its name.
@@ -227,7 +227,7 @@ When `--jsonOutputFilename` is set, ACE will use provided custom name as the fil
 
 While JSON output may be useful in scenarios when you want to process estimation result, sometimes you just need a prettier version of estimated result for attachment or report. To generate pretty HTML output with estimated cost, you may use `--generateHtmlOutput` option:
 ```
-arm-estimator <template-path>.json <subscription-id> <resource-group> --generateHtmlOutput
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --generateHtmlOutput
 ```
 Once estimation is completed, ACE will generate an HTML file with result data available in the working directory.
 > ACE comes with HTML template available for further customization. If you don't like how the result file looks like, you can modify Html/GeneratorTemplate.html file in any way you want. Remember not to remove `### [] ###` placeholders!
@@ -239,7 +239,7 @@ Once estimation is completed, ACE will generate an HTML file with result data av
 
 In many scenarios, you want to pass parameters inline instead of providing them via parameters file. Main use case is use of `secureString` type as including secrets in your codebase is considered a bad practice. ACE supports inline parameters by passing them with `--inline` option:
 ```
-arm-estimator <template-path>.json <subscription-id> <resource-group> --inline param1=value1 --inline param2=value2 --inline param3=value3
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --inline param1=value1 --inline param2=value2 --inline param3=value3
 ```
 Each inline parameter must be provided as `parameterName=parameterValue` in order to be parsed correctly. Parameters must be named exactly as they're named in your ARM Template / Bicep file, for instance:
 ```
@@ -275,7 +275,7 @@ resource dbbasic 'Microsoft.Sql/servers/databases@2021-11-01-preview' = {
 ```
 Will be estimated with the following command:
 ```
-arm-estimator <template-path>.bicep <subscription-id> <resource-group> \
+azure-cost-estimator <template-path>.bicep <subscription-id> <resource-group> \
 --inline adminPassword=verysecretpassword123 \
 --inline adminLogin=adminace \
 --inline minCapacity=3 \
@@ -291,6 +291,6 @@ Avoid passing objects / array as strings as they need to be parsed correctly as 
 
 If you want to perform only template validation / check for changes, use `--dry-run` parameter, which skips estimation part:
 ```
-arm-estimator <template-path>.json <subscription-id> <resource-group> --dry-run
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --dry-run
 ```
 When dry run is enabled, ACE performs only What If check and returns its result. No further actions are performed (including JSON / HTML output generation).
