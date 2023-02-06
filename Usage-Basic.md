@@ -13,11 +13,11 @@ This will create an ARM Template based on the Bicep file passed as argument.
 
 ### Windows
 ```
-arm-estimator.exe <template-path>.json|.bicep <subscription-id> <resource-group>
+azure-cost-estimator.exe <template-path>.json|.bicep <subscription-id> <resource-group>
 ```
 ### Linux / OSX
 ```
-./arm-estimator <template-path>.json|.bicep <subscription-id> <resource-group>
+./azure-cost-estimator <template-path>.json|.bicep <subscription-id> <resource-group>
 ```
 ### Docker
 Running ACE as Docker container has following benefits:
@@ -49,17 +49,17 @@ Note, that deployment on higher scopes may require additional permissions, which
 
 #### Subscription
 ```
-./arm-estimator sub <template-path>.json|.bicep <subscription-id>
+./azure-cost-estimator sub <template-path>.json|.bicep <subscription-id>
 ```
 
 #### Management group
 ```
-./arm-estimator mg <template-path>.json|.bicep <management-group-id>
+./azure-cost-estimator mg <template-path>.json|.bicep <management-group-id>
 ```
 
 #### Management group
 ```
-./arm-estimator tenant <template-path>.json|.bicep
+./azure-cost-estimator tenant <template-path>.json|.bicep
 ```
 
 ### GitHub Action Workflows
