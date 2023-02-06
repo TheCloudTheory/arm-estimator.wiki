@@ -85,7 +85,7 @@ Simply add this new job to your workflow, using your own URL's.
 > The referenced secrets are required to be created in your repository, see this [documentation](https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/configuring-openid-connect-in-azure) for more information.
 
 ### Parameters
-When using ACE, you must use the following three required parameters:
+When using ACE, you can use the following parameters. Their usage depends on the selected deployment scope.
 Name|Default value|Example|Description
 ---|---|---|---
 template-file|N/A|`some_path/some_file.json`|Path to the template file (must be in JSON format)
