@@ -12,6 +12,7 @@ Name|Default value|Example|Description
 --jsonOutputFilename|`null`|`--jsonOutputFilename estimationOutput`|Sets a name of JSON output file created when `--generateJsonOutput` is enabled
 --generateHtmlOutput|`false`|`--generateHtmlOutput`|Generates HTML file with estimation result
 --inline|`null`|`--inline param1=value1 --inline param2=value2`|Passes parameters inline instead of relying on hardcoded values in parameters file
+--htmlOutputFilename|`null`|`--htmlOutputFilename htmlOutputFile`|Sets a name of HTML output file created when `--generateHtmlOutput` is enabled
 
 ### Deployment mode
 **Available from: 1.0.0-alpha2**
@@ -294,3 +295,15 @@ If you want to perform only template validation / check for changes, use `--dry-
 azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --dry-run
 ```
 When dry run is enabled, ACE performs only What If check and returns its result. No further actions are performed (including JSON / HTML output generation).
+
+### HTML output filename
+**Available from: 1.2-beta1**
+
+***
+
+If you want, you can change the default name of HTML output file created when `--generateHtmlOutput` option is enabled:
+```
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --generateHtmlOutput --htmlOutputFilename my_output_file 
+```
+
+When `--htmlOutputFilename` is set, ACE will use provided custom name as the filename of HTML output file. Custom file is automatically saved as HTML, however timestamp is not automatically appended to its name.
