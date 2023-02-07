@@ -23,3 +23,4 @@ This wiki is intended to be as detailed source of information about Azure Cost E
   + [Inline parameters](https://github.com/TheCloudTheory/arm-estimator/wiki/Options#inline-parameters)
   + [Dry run](https://github.com/TheCloudTheory/arm-estimator/wiki/Options#dry-run)
   + [Usage patterns](https://github.com/TheCloudTheory/arm-estimator/wiki/Configuring-usage-patterns#usage-patterns)
+  + [HTML output filename](https://github.com/TheCloudTheory/arm-estimator/wiki/Options#html-output-filename)
