@@ -13,6 +13,7 @@ Name|Default value|Example|Description
 --generateHtmlOutput|`false`|`--generateHtmlOutput`|Generates HTML file with estimation result
 --inline|`null`|`--inline param1=value1 --inline param2=value2`|Passes parameters inline instead of relying on hardcoded values in parameters file
 --htmlOutputFilename|`null`|`--htmlOutputFilename htmlOutputFile`|Sets a name of HTML output file created when `--generateHtmlOutput` is enabled
+--outputFormat|`Default`|`--outputFormat Default|Table`|Sets output format
 
 ### Deployment mode
 **Available from: 1.0.0-alpha2**
@@ -307,3 +308,38 @@ azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --g
 ```
 
 When `--htmlOutputFilename` is set, ACE will use provided custom name as the filename of HTML output file. Custom file is automatically saved as HTML, however timestamp is not automatically appended to its name.
+
+### Output format
+**Available from: 1.2-beta1**
+
+***
+
+It's possible to change the default output format to other formatting if you find it difficult to read. To use `Table` formatting, pass `--outputFormat` option like below:
+```
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --outputFormat Table
+```
+
+Available values for `--outputFormat` may differ depending on the ACE version you're using. For now, there're two types available:
+* Default
+* Table
+
+Note, that output formatting may not affect the whole output. The actual behavior heavily rely on implementation of the given formatter. Example output when using a `Table` formatter will look like so:
+
+```
+                                  Estimations                                   
+┌────────┬─────────────────────┬────────────────────────────┬─────┬──────┬─────┐
+│ Change │ Resource name       │ Resource type              │ Lo… │ Tot… │ De… │
+│ type   │                     │                            │     │ cost │     │
+├────────┼─────────────────────┼────────────────────────────┼─────┼──────┼─────┤
+│ Create │ sqldbt6381189164663 │ Microsoft.Sql/servers/data │ EU  │ 4.83 │ +4. │
+│        │ 33974               │ bases                      │ Wes │ USD  │ 83  │
+│        │                     │                            │ t   │      │ USD │
+└────────┴─────────────────────┴────────────────────────────┴─────┴──────┴─────┘
+                                 Free Resources                                 
+┌─────────────────┬───────────────────────────────┬────────────────────────────┐
+│ Change type     │ Resource name                 │ Resource type              │
+├─────────────────┼───────────────────────────────┼────────────────────────────┤
+│ Create          │ svrt638118916466333963        │ Microsoft.Sql/servers      │
+└─────────────────┴───────────────────────────────┴────────────────────────────┘
+└─────────────────┴───────────────────────────────┴────────────────────────────
+```
