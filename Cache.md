@@ -5,4 +5,11 @@ Below you can find detailed instruction of how use any of the available provider
 
 ## Local
 
-TBD
+Local cache provider saves cached What If responses as files in the working directory of ACE. Each response is saved as a separate `.cache` file named as `<cache-key>.cache`. 
+> ACE uses `.ace` directory to store cached items. User running ACE must have permissions to create that directory and files inside it.
+
+Cache key is calculated as SHA1 hash based on the following values:
+* scope ID
+* resource group name (if available)
+* template content
+* parameters values (both inline and from parameters file)
