@@ -14,6 +14,7 @@ Name|Default value|Example|Description
 --inline|`null`|`--inline param1=value1 --inline param2=value2`|Passes parameters inline instead of relying on hardcoded values in parameters file
 --htmlOutputFilename|`null`|`--htmlOutputFilename htmlOutputFile`|Sets a name of HTML output file created when `--generateHtmlOutput` is enabled
 --outputFormat|`Default`|`--outputFormat Default|Table`|Sets output format
+--disable-cache|`false`|`--disable-cache true`|Disables cache
 
 ### Deployment mode
 **Available from: 1.0.0-alpha2**
@@ -342,3 +343,15 @@ Note, that output formatting may not affect the whole output. The actual behavio
 │ Create          │ svrt638118916466333963        │ Microsoft.Sql/servers      │
 └─────────────────┴───────────────────────────────┴────────────────────────────┘
 ```
+### Disable cache
+**Available from: 1.2-beta2**
+
+***
+
+By default, ACE caches What If responses to speed up a little bit process of estimating cost of your infrastructure. You can opt-out that behavior by using `--disabled-cache` option:
+```
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --disable-cache true 
+```
+
+This option can be also use to invalidate cache if there were changes outside of your template. 
+> Cache works only with What If responses meaning when using ACE with Terraform, cache functionality doesn't have any impact on calculation times .
