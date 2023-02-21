@@ -13,3 +13,9 @@ Cache key is calculated as SHA1 hash based on the following values:
 * resource group name (if available)
 * template content
 * parameters values (both inline and from parameters file)
+
+This means, that if you want to invalidate cache, you have two options:
+* you modify any of the values used to calculate cache key
+* you pass `--disable-cache` flag when running ACE
+
+ACE is unaware of any changes in your cloud infrastructure meaning if there were any changes related to your infrastructure, which might have impacted calculation, you should either include them in your template, or invalidate local cache before performing calculation.
