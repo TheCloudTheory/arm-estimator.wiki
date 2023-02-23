@@ -60,3 +60,6 @@ If those are defined, ACE will calculate basic cost with the following assumptio
 As estimation is performed using artificial resource (i.e. ACE is not querying existing resources), inferring metrics for them is not supported. However, you can still use [usage patterns](https://github.com/TheCloudTheory/arm-estimator/wiki/Configuring-usage-patterns) for refining calculation.
 
 > Note that usage patterns defined in your template will be automatically applied for inferred Diagnostic Settings cost as artificial resources still generate correct metrics.
+
+### Azure Virtual Machine
+When defining `priority` parameter of your virtual machine, ACE will infer its cost if value of that parameter differs from `Regular`. This applies to Low Priority / Spot VMs, which are calculated differently than "standard" machines. 
