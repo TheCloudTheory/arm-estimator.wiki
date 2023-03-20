@@ -27,11 +27,17 @@ Running ACE as Docker container has following benefits:
 
 However, when running a container with ACE, there're additional things to think about. Here's an example of starting ACE as container:
 ```
-docker run -e AZURE_CLIENT_ID=<client-id> -e AZURE_TENANT_ID=<tenant-id> -e AZURE_CLIENT_SECRET=<client-secret> -v ./templates:/app thecloudtheory/azure-cost-estimator:latest templates/acr.json <subscription-id> arm-estimator-tests-rg
+docker run -e AZURE_CLIENT_ID=$(Client_Id) -e AZURE_TENANT_ID=$(Tenant_Id) -e AZURE_CLIENT_SECRET=$(Client_Secret) -v $(pwd)/templates:/app/templates thecloudtheory/azure-cost-estimator templates/acr.bicep <subscription-id> <resource-group-name>
 ```
-Using above command, you can run ACE with default values for options. Once container runs, it'll log all estimation information to stdout. As opposite to running executable, when Docker container is used, you must configure two elements by yourself:
+Using above command, you can run ACE with default values for options. Once container runs, it'll log all estimation information to stdout. However, when Docker container is used, you must configure two elements by yourself:
 * authentication to Azure
-* Docker volume which maps a directory with your template to `/app` directory within container
+* mounted directory with your template to `/app/<your-directory>` directory within container
+
+Additional things to consider:
+- If you don't provide an absolute path for host path, Docker will create a named volume, which won't be connect to a host directory. Provide a full path so a bind mount is created instead.
+- You need to map local directory to `/app/<your-directory>` instead of `/app` as `/app` is a working directory where ACE run within a container. Hence using `/app` will overwrite all the binaries and dotnet won't be able to find an executable.
+
+See [this issue](https://github.com/TheCloudTheory/arm-estimator/issues/179) for more information.
 
 > Under the hood, ACE uses `Azure.Identity` package for handling authentication. As containers run as isolated hosts, by default they don't have access to e.g. Managed Identity configured for you agent. The easiest way is to leverage `EnvironmentCredentials` as presented above, however if you somehow expose a running container to its host, you may use other ways of authentication.
 
