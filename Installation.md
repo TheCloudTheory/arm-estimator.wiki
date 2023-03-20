@@ -26,4 +26,20 @@ jobs:
 ```
 
 ### Docker
-ACE can be also download and used as containerized application. Check [this](https://github.com/TheCloudTheory/arm-estimator/wiki/Usage-Basic#docker) wiki page for details.
+ACE can be also download and used as containerized application. Check [this](https://github.com/TheCloudTheory/arm-estimator/wiki/Usage-Basic#docker) wiki page for details. Basic usage (presented as Azure DevOps job):
+```
+job: Main
+  displayName: Run deployment test
+  pool:
+    vmImage: ubuntu-22.04
+  steps:
+  - checkout: self
+    fetchDepth: 0
+
+  - task: Bash@3
+    displayName: Cost forecasting
+    inputs:
+      targetType: inline
+      script: |
+        docker run -e AZURE_CLIENT_ID=$(Client_Id) -e AZURE_TENANT_ID=$(Tenant_Id) -e AZURE_CLIENT_SECRET=$(Client_Secret) -v $(pwd)/templates:/app/templates thecloudtheory/azure-cost-estimator templates/acr.bicep <subscription-id> <resource-group-name>
+```
