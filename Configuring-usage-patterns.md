@@ -68,6 +68,7 @@ Maria DB|Microsoft_DBforMariaDB_servers_Backup_Storage|GB|> 1.1-beta2
 PostgreSQL|Microsoft_DBforPostgreSQL_servers_Backup_Storage|GB|> 1.1-beta2
 SQL Database|Microsoft_Sql_servers_Hybrid_Benefit_Enabled|any|> 1.1-beta1
 SQL Database|Microsoft_Sql_servers_databases_DTU_Storage|GB|> 1.1-beta1
+SQL Database|Microsoft_Sql_servers_databases_vCore_Storage|GB|> 1.2-beta3
 Virtual Network|Microsoft_Network_virtualNetworks_Inbound_data_transfer|GB|> 1.1-beta1
 Virtual Network|Microsoft_Network_virtualNetworks_Outbound_data_transfer|GB|> 1.1-beta1
 
