@@ -63,3 +63,5 @@ As estimation is performed using artificial resource (i.e. ACE is not querying e
 
 ### Azure Virtual Machine
 When defining `priority` parameter of your virtual machine, ACE will infer its cost if value of that parameter differs from `Regular`. This applies to Low Priority / Spot VMs, which are calculated differently than "standard" machines. 
+
+ACE will also infer OS disk type and size depending on default Azure values. Inferring OS disk works **only** if disk is not defined in the template - otherwise, all the configuration is based on defined values instead.
