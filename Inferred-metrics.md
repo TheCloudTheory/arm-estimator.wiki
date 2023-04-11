@@ -42,6 +42,8 @@ Used metrics:
 -> DS3 v2 | Virtual Machines DSv2 Series | DS3 v2 | 0.272 for 1 Hour
 ```
 
+ACE will also automatically infer OS disk type depending on your cluster configuration. If you define multiple agent pools or several agents, disk cost will be multiplied by the number of machines.
+
 ### Azure Virtual Network
 If you define `virtualNetworkPeerings` property when configuring Virtual Network, ACE will try to infer cost by checking how many peerings are actually defined. As peerings are charged based on a set of specific parameters (inbound / outbound transfer, inter / intra region, zone of a region), you may need to use `Microsoft_Network_virtualNetworks_Inbound_data_transfer` and `Microsoft_Network_virtualNetworks_Outbound_data_transfer` usage patterns to adjust estimation.
 
