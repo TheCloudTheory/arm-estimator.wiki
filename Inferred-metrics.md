@@ -43,6 +43,23 @@ Used metrics:
 ```
 
 ACE will also automatically infer OS disk type depending on your cluster configuration. If you define multiple agent pools or several agents, disk cost will be multiplied by the number of machines.
+```
+ [Create] aksaceinferosdisk
+   \--- Type: Microsoft.ContainerService/managedClusters
+   \--- Location: EU West
+   \--- Total cost: 327.84 USD
+   \--- Delta: +327.84 USD
+
+Aggregated metrics:
+
+-> P10 LRS Disk [65.03999999999999 USD]
+-> D2s v3 [262.79999999999995 USD]
+
+Used metrics:
+
+-> P10 LRS | Premium SSD Managed Disks | P10 LRS Disk | 21.68 for 1/Month
+-> D2s v3 | Virtual Machines DSv3 Series | D2s v3 | 0.12 for 1 Hour
+```
 
 ### Azure Virtual Network
 If you define `virtualNetworkPeerings` property when configuring Virtual Network, ACE will try to infer cost by checking how many peerings are actually defined. As peerings are charged based on a set of specific parameters (inbound / outbound transfer, inter / intra region, zone of a region), you may need to use `Microsoft_Network_virtualNetworks_Inbound_data_transfer` and `Microsoft_Network_virtualNetworks_Outbound_data_transfer` usage patterns to adjust estimation.
