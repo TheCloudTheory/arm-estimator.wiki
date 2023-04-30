@@ -26,3 +26,4 @@ This wiki is intended to be as detailed source of information about Azure Cost E
   + [HTML output filename](https://github.com/TheCloudTheory/arm-estimator/wiki/Options#html-output-filename)
   + [Output formatter](https://github.com/TheCloudTheory/arm-estimator/wiki/Options#output-format)
   + [Disable cache](https://github.com/TheCloudTheory/arm-estimator/wiki/Options#disable-cache)
+* [Terraform support](https://github.com/TheCloudTheory/arm-estimator/wiki/Terraform-support)
