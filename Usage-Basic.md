@@ -36,8 +36,9 @@ Using above command, you can run ACE with default values for options. Once conta
 Additional things to consider:
 - If you don't provide an absolute path for host path, Docker will create a named volume, which won't be connect to a host directory. Provide a full path so a bind mount is created instead.
 - You need to map local directory to `/app/<your-directory>` instead of `/app` as `/app` is a working directory where ACE run within a container. Hence using `/app` will overwrite all the binaries and dotnet won't be able to find an executable.
+- When using Bicep with private modules, make sure you have `bicepconfig.json` file configured to allow environment variables as source of credentials.
 
-See [this issue](https://github.com/TheCloudTheory/arm-estimator/issues/179) for more information.
+See [this](https://github.com/TheCloudTheory/arm-estimator/issues/179) and [this](https://github.com/TheCloudTheory/arm-estimator/issues/197) issue for more information.
 
 > Under the hood, ACE uses `Azure.Identity` package for handling authentication. As containers run as isolated hosts, by default they don't have access to e.g. Managed Identity configured for you agent. The easiest way is to leverage `EnvironmentCredentials` as presented above, however if you somehow expose a running container to its host, you may use other ways of authentication.
 
