@@ -10,6 +10,10 @@ Local cache provider saves cached What If responses as files in the working dire
 
 Local cache is meant for scenarios, where agent or machine filesystem is preserved between multiple runs of your pipeline. It won't provide any benefits in scenarios where filesystem gets recreated.
 
+## Cache key
+
+Cache key is calculated automatically for each cached item. Some items will have static keys (e.g. VM capabilities), while other will have dynamically calculated keys depending on a set of values.
+
 Cache key is calculated as SHA1 hash based on the following values:
 * scope ID
 * resource group name (if available)
