@@ -84,3 +84,6 @@ As estimation is performed using artificial resource (i.e. ACE is not querying e
 When defining `priority` parameter of your virtual machine, ACE will infer its cost if value of that parameter differs from `Regular`. This applies to Low Priority / Spot VMs, which are calculated differently than "standard" machines. 
 
 ACE will also infer OS disk type and size depending on default Azure values. Inferring OS disk works **only** if disk is not defined in the template - otherwise, all the configuration is based on defined values instead. This is applicable for Availability Sets and VMSS as well.
+
+### Azure SQL Database
+ACE will infer cost of a log of a database if you use `Microsoft_Sql_servers_databases_vCore_Storage` usage pattern. If the usage pattern is not provided, log size calculation isn't performed, as ACE cannot determine size of your database.
