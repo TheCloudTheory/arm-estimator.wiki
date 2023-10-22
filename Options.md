@@ -15,6 +15,7 @@ Name|Default value|Example|Description
 --htmlOutputFilename|`null`|`--htmlOutputFilename htmlOutputFile`|Sets a name of HTML output file created when `--generateHtmlOutput` is enabled
 --outputFormat|`Default`|`--outputFormat Default|Table`|Sets output format
 --disable-cache|`false`|`--disable-cache true`|Disables cache
+--tf-executable|`null`|`--tf-executable /usr/bin/terraform`|Customizes path of Terraform executable. If omitted, ACE will look for executable in PATH
 
 ### Deployment mode
 **Available from: 1.0.0-alpha2**
