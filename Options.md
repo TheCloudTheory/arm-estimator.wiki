@@ -356,3 +356,13 @@ azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --d
 
 This option can be also use to invalidate cache if there were changes outside of your template. 
 > Cache works only with What If responses meaning when using ACE with Terraform, cache functionality doesn't have any impact on calculation times .
+### Terraform executable path
+**Available from: 1.3**
+
+***
+
+By default, ACE looks for Terraform executable in PATH. You can change that behavior by using the following option:
+```
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --tf-executable /usr/bin/terraform 
+```
+Remember, that path to Terraform executable changes depending on the installation method and OS used.
