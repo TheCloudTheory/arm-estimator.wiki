@@ -16,6 +16,11 @@ Name|Default value|Example|Description
 --outputFormat|`Default`|`--outputFormat Default|Table`|Sets output format
 --disable-cache|`false`|`--disable-cache true`|Disables cache
 --tf-executable|`null`|`--tf-executable /usr/bin/terraform`|Customizes path of Terraform executable. If omitted, ACE will look for executable in PATH
+--conversion-rate|`1.0`|`--conversion-rate 2.0`|Allows you to define USD -> your currency conversion rate, which is used across some calculations
+--cache-handler|`Local`|`--cache-handler AzureStorage`|Configures cache handler
+--cache-storage-account-name|`null`|`--cache-storage-account-name myaccount`|Configures Azure Storage account name for Azure Storage cache handler
+--webhook-url|`null`|`--webhook-url http://localhost:12345`|Configures webhook URL used to send estimates to
+--webhook-authorization|`null`|`--webhook-authorization "Bearer ey...`|Configures value of `Authorization` header used when sending estimation to webhook URL
 
 ### Deployment mode
 **Available from: 1.0.0-alpha2**
