@@ -13,7 +13,7 @@ Name|Default value|Example|Description
 --generateHtmlOutput|`false`|`--generateHtmlOutput`|Generates HTML file with estimation result
 --inline|`null`|`--inline param1=value1 --inline param2=value2`|Passes parameters inline instead of relying on hardcoded values in parameters file
 --htmlOutputFilename|`null`|`--htmlOutputFilename htmlOutputFile`|Sets a name of HTML output file created when `--generateHtmlOutput` is enabled
---outputFormat|`Default`|`--outputFormat Default|Table`|Sets output format
+--outputFormat|`Default`|`--outputFormat Table`|Sets output format
 --disable-cache|`false`|`--disable-cache true`|Disables cache
 --tf-executable|`null`|`--tf-executable /usr/bin/terraform`|Customizes path of Terraform executable. If omitted, ACE will look for executable in PATH
 --conversion-rate|`1.0`|`--conversion-rate 2.0`|Allows you to define USD -> your currency conversion rate, which is used across some calculations
