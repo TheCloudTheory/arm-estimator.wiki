@@ -371,3 +371,25 @@ By default, ACE looks for Terraform executable in PATH. You can change that beha
 azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --tf-executable /usr/bin/terraform 
 ```
 Remember, that path to Terraform executable changes depending on the installation method and OS used.
+
+### Conversion rate
+**Available from: 1.3**
+
+***
+
+Some calculations (like Hybrid Benefit) use a fixed price to determine cost of a resource. That cost is represented as USD price of a feature or service meaning it'll introduce noise to cost estimation when non-USD currency is used. To avoid that, provide a currency rate:
+```
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --currency-rate 1.2 
+```
+Once available, ACE will use that currency rate to adjust calculation.
+
+### Cache handler
+**Available from: 1.3**
+
+***
+
+Depending on the desired cache solution, you can define used handler using following option:
+```
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --cache-handler "AzureStorage"
+```
+Read about details of each cache handler [here](https://github.com/TheCloudTheory/arm-estimator/wiki/Cache).
