@@ -95,7 +95,7 @@ Simply add this new job to your workflow, using your own URL's.
 When using ACE, you can use the following parameters. Their usage depends on the selected deployment scope.
 Name|Default value|Example|Description
 ---|---|---|---
-template-file|N/A|`some_path/some_file.json|.bicep`|Path to the template file (must be in JSON or Bicep format)
+template-file|N/A|`some_path/some_file.json/.bicep`|Path to the template file (must be in JSON or Bicep format)
 subscription-id|N/A|`11c43ee8-b9d3-4e51-b73f-bd9dda66e29c`|Identifier (GUID) of your subscription
 management-group|N/A|`11c43ee8-b9d3-4e51-b73f-bd9dda66e29c`|Identifier (GUID) or name of management group
 location|N/A|`westeurope`|Deployment location (applicable to subscription / management group / tenant deployment only)
