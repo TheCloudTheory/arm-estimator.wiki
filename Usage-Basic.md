@@ -56,7 +56,7 @@ Note, that deployment on higher scopes may require additional permissions, which
 
 #### Subscription
 ```
-./azure-cost-estimator sub <template-path>.json|.bicep <subscription-id>
+./azure-cost-estimator sub <template-path>.json|.bicep <subscription-id> <location>
 ```
 
 #### Management group
