@@ -20,7 +20,8 @@ Name|Default value|Example|Description
 --cache-handler|`Local`|`--cache-handler AzureStorage`|Configures cache handler
 --cache-storage-account-name|`null`|`--cache-storage-account-name myaccount`|Configures Azure Storage account name for Azure Storage cache handler
 --webhook-url|`null`|`--webhook-url http://localhost:12345`|Configures webhook URL used to send estimates to
---webhook-authorization|`null`|`--webhook-authorization "Bearer ey...`|Configures value of `Authorization` header used when sending estimation to webhook URL
+--webhook-authorization|`null`|`--webhook-authorization "Bearer ey..."`|Configures value of `Authorization` header used when sending estimation to webhook URL
+--configuration-file|`null`|`--configuration-file "my-file.json"`|Defines a path to local file containing ACE configuration
 
 ### Deployment mode
 **Available from: 1.0.0-alpha2**
@@ -393,3 +394,47 @@ Depending on the desired cache solution, you can define used handler using follo
 azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --cache-handler "AzureStorage"
 ```
 Read about details of each cache handler [here](https://github.com/TheCloudTheory/arm-estimator/wiki/Cache).
+
+### Configuration file
+**Available from: 1.4**
+
+***
+
+Allows you to pass configuration file instead of inline parameters. This is helpful if you're using rich configuration and find inline parameters difficult to read. Example:
+```
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --configuration-file "dir/config.json"
+```
+Note some remarks:
+* Configuration file must be a JSON file containing specific schema
+* You cannot pass both inline parameters and use configuration file. However, this is true to some extent - ACE expects, that template parameters passed via `--inline` option and `--webhook-authorization` will be still passed as inline parameters. See example below.
+
+```
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --configuration-file "dir/config.json" \
+  --inline "password=foo" \
+  --webhook-authorization "Bearer eyJs7s..."
+```
+The schema for the file:
+```
+{
+    "Mode": 0,
+    "Threshold": null,
+    "Parameters": null,
+    "Currency": 0,
+    "GenerateJsonOutput": false,
+    "Silent": false,
+    "Stdout": false,
+    "DisableDetailedMetrics": false,
+    "JsonOutputFilename": null,
+    "GenerateHtmlOutput": false,
+    "DryRun": false,
+    "HtmlOutputFilename": null,
+    "OutputFormat": 0,
+    "DisableCache": false,
+    "TfExecutable": null,
+    "ConversionRate": 0,
+    "CacheHandler": 0,
+    "CacheStorageAccountName": null,
+    "WebhookUrl": null,
+    "LogFile": null
+}
+```
