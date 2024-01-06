@@ -60,6 +60,31 @@ Used metrics:
 -> P10 LRS | Premium SSD Managed Disks | P10 LRS Disk | 21.68 for 1/Month
 -> D2s v3 | Virtual Machines DSv3 Series | D2s v3 | 0.12 for 1 Hour
 ```
+Since version `1.4`, ACE will additionally infer `Ultra SSD` disk usage if configured in your template:
+```
+[Create] aks-20240106090729
+   \--- Type: Microsoft.ContainerService/managedClusters
+   \--- Location: EU West
+   \--- Total cost: 162.22 USD
+   \--- Delta: +162.22 USD
+
+Aggregated metrics:
+
+-> D2s v3 [154.76 USD]
+-> Ultra LRS Reservation per vCPU Provisioned [0 USD]
+-> Ultra LRS Provisioned Throughput (MBps) [0.41756000000000004 USD]
+-> Ultra LRS Provisioned Capacity [0.62196 USD]
+-> Ultra LRS Provisioned IOPS [6.4239999999999995 USD]
+
+Used metrics:
+
+-> D2s v3 | Virtual Machines DSv3 Series Windows | D2s v3 | 0.212 for 1 Hour
+-> Ultra LRS | Ultra Disks | Ultra LRS Reservation per vCPU Provisioned | 0.0078 for 1/Hour
+-> Ultra LRS | Ultra Disks | Ultra LRS Provisioned Throughput (MBps) | 0.000572 for 1/Hour
+-> Ultra LRS | Ultra Disks | Ultra LRS Provisioned Capacity | 0.000213 for 1 GiB/Hour
+-> Ultra LRS | Ultra Disks | Ultra LRS Provisioned IOPS | 8.8E-05 for 1/Hour
+```
+Currently ACE infers automatically only the disk size - configurable `Throughput` and `IOPS` will be possible to customize in the next versions of the toolset via usage patterns.
 
 ### Azure Virtual Network
 If you define `virtualNetworkPeerings` property when configuring Virtual Network, ACE will try to infer cost by checking how many peerings are actually defined. As peerings are charged based on a set of specific parameters (inbound / outbound transfer, inter / intra region, zone of a region), you may need to use `Microsoft_Network_virtualNetworks_Inbound_data_transfer` and `Microsoft_Network_virtualNetworks_Outbound_data_transfer` usage patterns to adjust estimation.
