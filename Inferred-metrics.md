@@ -1,5 +1,12 @@
 Azure Cost Estimator will automatically infer some metrics based on the provided resources configuration. Those additional calculation may be related to expected usage, free tiers for resources or implicit metrics which are not directly defined. See below for detailed information.
 
+### Automation Account
+When Automation Account is used in your template, ACE will automatically substract free tier from the final calculation. As for now, substracted metrics are:
+* 500 minutes of Basic Runtime
+* 744 hours for Watchers
+
+If you want to adjust those values, use [usage patterns](https://github.com/TheCloudTheory/arm-estimator/wiki/Configuring-usage-patterns) for Automation Account.
+
 ### Log Analytics
 
 While Log Analytics supports `Microsoft_OperationalInsights_workspaces_Paug_Data_Ingestion` usage pattern in ACE, you can achieve more granular usage calculation if you leverage `dailyQuotaGb` parameter:
