@@ -96,7 +96,7 @@ Currently ACE infers automatically only the disk size - configurable `Throughput
 ### Azure Virtual Network
 If you define `virtualNetworkPeerings` property when configuring Virtual Network, ACE will try to infer cost by checking how many peerings are actually defined. As peerings are charged based on a set of specific parameters (inbound / outbound transfer, inter / intra region, zone of a region), you may need to use `Microsoft_Network_virtualNetworks_Inbound_data_transfer` and `Microsoft_Network_virtualNetworks_Outbound_data_transfer` usage patterns to adjust estimation.
 
-Currently ACE supports intra-region peerings only.
+Since `1.4` version, ACE calculates prices for network peerings based on virtual networks' location. This means, that you will see different prices for each GB (inbound and outbound) depending on a region (Zone1 / Zone2 / Zone3).
 
 ### Diagnostic Settings
 When you define `Microsoft.Insights/diagnosticSettings` resources in your template, ACE will try to infer cost based on one the following fields:
