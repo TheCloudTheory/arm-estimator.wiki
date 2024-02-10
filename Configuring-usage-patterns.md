@@ -65,6 +65,11 @@ ACR|Microsoft_ContainerRegistry_registries_Task_vCPU_Duration|Second|1.0
 Automation Account|Microsoft_Automation_automationAccounts_Basic_Runtime|Minutes|> 1.4-beta1
 Automation Account|Microsoft_Automation_automationAccounts_Watcher_Count|number|> 1.4-beta1
 Backup|Microsoft_RecoveryServices_vaults_Data_Stored|GB|> 1.1-beta1
+Key Vault|Microsoft_KeyVault_vaults_Certificate_Renewal_Requests|number|> 1.5-beta1
+Key Vault|Microsoft_KeyVault_vaults_Automated_Key_Rotation|number|> 1.5-beta1
+Key Vault|Microsoft_KeyVault_vaults_Secret_Renewal|number|> 1.5-beta1
+Key Vault|Microsoft_KeyVault_vaults_Advanced_Key_Operations|number|> 1.5-beta1
+Key Vault|Microsoft_KeyVault_vaults_Operations|number|> 1.5-beta1
 Log Analytics|Microsoft_OperationalInsights_workspaces_Paug_Data_Ingestion|GB|> 1.0
 Maria DB|Microsoft_DBforMariaDB_servers_Backup_Storage|GB|> 1.1-beta2
 PostgreSQL|Microsoft_DBforPostgreSQL_servers_Backup_Storage|GB|> 1.1-beta2
