@@ -22,6 +22,7 @@ Name|Default value|Example|Description
 --webhook-url|`null`|`--webhook-url http://localhost:12345`|Configures webhook URL used to send estimates to
 --webhook-authorization|`null`|`--webhook-authorization "Bearer ey..."`|Configures value of `Authorization` header used when sending estimation to webhook URL
 --configuration-file|`null`|`--configuration-file "my-file.json"`|Defines a path to local file containing ACE configuration
+--what-if-file|`null`|`--what-if-file "what-if.json"`|Allows you to pass a user-generated What If file
 
 ### Deployment mode
 **Available from: 1.0.0-alpha2**
@@ -438,3 +439,26 @@ The schema for the file:
     "LogFile": null
 }
 ```
+
+### User-generated What If file
+**Available from: 1.5**
+
+***
+
+By default ACE automatically obtains responses from What If API to perform estimations. As you don't control that process, you may find it undesired, especially, if What If responses are somehow already generated in your CICD pipelines. To disable automated What If API requests, you may pass `--what-if-file` option:
+```
+azure-cost-estimator <template-path>.json <subscription-id> <resource-group> --what-if-file "mocked-responses/what-if/automation-account.json"
+```
+As result, ACE will report, that What If data is loaded from the provided file:
+```
+What If status:
+
+-> Cache miss for What If data.
+-> What If data loaded from provided file mocked-responses/what-if/automation-account.json.
+-> Detected 1 resources.
+```
+Note, that your file MUST be in certain schema (Azure CLI and PowerShell already generate correct output) and be a JSON file. For instance, you could generate valid output by running the following command:
+```
+az deployment group what-if --template-file automation-parameters.bicep --exclude-change-types Ignore NoChange -g arm-estimator-tests-rg --no-pretty-print
+```
+The result JSON output can be safely saved as a file and provided as an input for ACE.
