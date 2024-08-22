@@ -13,7 +13,7 @@ jobs:
     inputs:
       targetType: 'inline'
       script: |
-        wget https://github.com/TheCloudTheory/arm-estimator/releases/download/1.2-beta2/ace-linux-x64.zip
+        wget https://github.com/TheCloudTheory/arm-estimator/releases/download/1.5-beta2/ace-linux-x64.zip
         unzip ace-linux-x64.zip
         chmod +x ./azure-cost-estimator
   - task: AzureCLI@2
